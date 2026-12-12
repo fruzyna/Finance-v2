@@ -1,10 +1,10 @@
 {
   "name": "finance-v2",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A simple finance webapp, designed to run in Docker with MariaDB.",
   "homepage": "https://fruzyna.net",
   "bugs": {
-    "url": "https://github.com/mail929/Finance-v2/issues"
+    "url": "https://github.com/fruzyna/Finance-v2/issues"
   },
   "license": "MPL-2.0",
   "people": {
