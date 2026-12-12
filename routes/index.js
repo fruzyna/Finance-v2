@@ -51,8 +51,9 @@ router.get('/add', function(req, res, next)
 {
   utils.session_exists(connection, req, res, function (user_id)
   {
-    connection.query(`SELECT DISTINCT location FROM transactions
-                      WHERE user_id = ${user_id}`, function (error, locations, fields)
+    connection.query(`SELECT DISTINCT location FROM transactions as t
+                      WHERE user_id = ${user_id}
+                      ORDER BY t.date DESC`, function (error, locations, fields)
     {
       if (error || locations.length <= 0)
       {
@@ -65,8 +66,9 @@ router.get('/add', function(req, res, next)
         {
           accounts = {}
         }
-        connection.query(`SELECT DISTINCT category FROM transactions
-                          WHERE user_id = ${user_id}`, function (error, categories, fields)
+        connection.query(`SELECT DISTINCT category FROM transactions as t
+                          WHERE user_id = ${user_id}
+                          ORDER BY t.date DESC`, function (error, categories, fields)
         {
           if (error || categories.length <= 0)
           {
